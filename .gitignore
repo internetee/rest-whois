@@ -15,3 +15,5 @@ Dockerfile.dev.v2
 
 # repowise local index
 .repowise/
+.playwright-cli/
+.memory-bank/
