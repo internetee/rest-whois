@@ -148,6 +148,7 @@ class ContactRequestTest < ActiveJob::TestCase
     body = 'some message text'
     recipients = %w[admin_contacts]
     contacts = @contact_request.send(:extract_emails_for_recipients, recipients)
+    before = ActionMailer::Base.deliveries.size
 
     assert_difference 'ActionMailer::Base.deliveries.count', contacts.count do
       perform_enqueued_jobs do
@@ -155,7 +156,8 @@ class ContactRequestTest < ActiveJob::TestCase
       end
     end
 
-    assert_equal ActionMailer::Base.deliveries.map(&:to).flatten, contacts
+    sent = ActionMailer::Base.deliveries.drop(before).map(&:to).flatten
+    assert_equal contacts, sent
   end
 
   def test_send_contact_email_only_to_tech_contact
