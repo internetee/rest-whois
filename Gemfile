@@ -16,7 +16,7 @@ gem 'passenger', '>= 5.3.2', require: 'phusion_passenger/rack_handler'
 # not be the last gems to ship binaries it cannot load.
 gem 'nokogiri', force_ruby_platform: true
 gem 'pg', '~> 1.6.3', force_ruby_platform: true
-gem 'rails', '~> 8.1.3'
+gem 'rails', '~> 8.1.4', '>= 8.1.4.1'
 gem 'recaptcha', '~> 5.21', require: 'recaptcha/rails'
 gem 'sassc', '~> 2.4'
 gem 'sassc-rails'
