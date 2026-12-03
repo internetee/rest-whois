@@ -20,7 +20,7 @@ gem 'rails', '~> 8.1.3'
 gem 'recaptcha', '~> 5.21', require: 'recaptcha/rails'
 gem 'sassc', '~> 2.4'
 gem 'sassc-rails'
-gem 'simpleidn', '0.2.1' # For Punycode
+gem 'simpleidn', '0.3.0' # For Punycode
 # Ruby 3.4 demoted syslog from a default gem to a bundled one, so Bundler no longer puts it on the
 # load path unless it is asked for. config/environments/production.rb logs through Syslog::Logger.
 gem 'syslog'
