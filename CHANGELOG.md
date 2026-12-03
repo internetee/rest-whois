@@ -1,3 +1,5 @@
+03.12.2026
+* Rails updated to 8.1 https://github.com/internetee/rest-whois/pull/505
 
 27.08.2026
 * Fixed stability issues on contact request https://github.com/internetee/rest-whois/pull/503
