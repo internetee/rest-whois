@@ -26,7 +26,7 @@ gem 'simpleidn', '0.3.0' # For Punycode
 gem 'syslog'
 
 group :development do
-  gem 'listen', '>= 3.0.5', '< 3.10.1'
+  gem 'listen', '>= 3.0.5', '< 3.10.2'
 end
 
 group :development, :test do
