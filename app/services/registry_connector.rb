@@ -28,10 +28,13 @@ class RegistryConnector
     request.body = { contact_request: data }.to_json
     perform_request(request, url)
   rescue CommunicationError => e
-    log_failure(type, url, "response code #{e.response_code}")
+    log_failure(e, type, url, 'communication_error', response_body: e.response_body)
     false
   rescue *NETWORK_ERRORS => e
-    log_failure(type, url, "#{e.class}: #{e.message}")
+    log_failure(e, type, url, 'network_error')
+    false
+  rescue StandardError => e
+    log_failure(e, type, url, 'unexpected_error')
     false
   end
   private_class_method :submit
@@ -48,7 +51,7 @@ class RegistryConnector
     Rails.logger.info("Registry integration: #{request.method} #{url} -> #{code}")
     return JSON.parse(response.body) if [HTTP_CREATED, HTTP_SUCCESS].include?(code)
 
-    raise CommunicationError.new(request, code)
+    raise CommunicationError.new(request, code, response.body)
   end
   private_class_method :perform_request
 
@@ -69,10 +72,32 @@ class RegistryConnector
   end
   private_class_method :record_url
 
+  # One JSON object per line so the log pipeline can index the failures by event.
   # Deliberately without the request body: it carries the name, the email address and the IP of
   # the person behind the contact request, and those have no business being in an application log.
-  def self.log_failure(type, url, reason)
-    Rails.logger.error("Registry integration error. Request: #{type.to_s.upcase} #{url}, #{reason}")
+  def self.log_failure(error, type, url, event, response_body: nil)
+    Rails.logger.error({
+      timestamp: Time.current.utc.iso8601(3),
+      level: 'error',
+      message: "Registry API #{event.tr('_', ' ')}",
+      event: "registry.api.#{event}",
+      service: 'rest-whois',
+      environment: Rails.env,
+      host: Socket.gethostname,
+      pid: Process.pid,
+      error: {
+        type: error.class.name,
+        message: error.message,
+        stack: error.backtrace&.first(5)&.join(' | ')
+      },
+      details: {
+        url: url.to_s,
+        request_method: type.to_s.upcase,
+        response_body: response_body
+      },
+      schema_version: '1.0.0',
+      log_version: '1.0.0'
+    }.to_json)
   end
   private_class_method :log_failure
 end
