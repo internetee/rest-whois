@@ -1,14 +1,13 @@
 class CommunicationError < StandardError
-  attr_reader :request, :response_code, :message
+  attr_reader :request, :response_code, :response_body, :message
 
-  def initialize(request, response_code)
+  def initialize(request, response_code, response_body = nil)
     @request = request
     @response_code = response_code
+    @response_body = response_body
 
-    @message = <<~TEXT.squish
-      Registry integration error. Request: #{request.uri}, body: #{request.body}
-      Response: #{response_code}
-    TEXT
+    # No request body here: the message ends up in the log, the body is personal data.
+    @message = "Registry integration error. Request: #{request.uri}, Response: #{response_code}"
 
     super(message)
   end
