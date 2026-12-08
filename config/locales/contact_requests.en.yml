@@ -49,6 +49,10 @@ en:
       processing of your personal data. See more
       <a href="https://www.internet.ee/domains/eif-s-data-protection-policy">here</a>.
 
+    invalid_email: "Please enter a valid email address"
+    email_required: "Email address is required"
+    name_required: "Name is required"
+
     successfully_sent: Your email has been sent.
     smtp_error: >-
       Email confirmation failed. Please check your email address and try again.

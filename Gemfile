@@ -2,6 +2,7 @@ source 'https://rubygems.org'
 
 gem 'aws-sdk-ses', '~> 1.116'
 gem 'bootsnap', '~> 1.26.0', require: false
+gem 'email_validator'
 gem 'figaro', '~> 1.3.0'
 gem 'jbuilder'
 gem 'passenger', '>= 5.3.2', require: 'phusion_passenger/rack_handler'

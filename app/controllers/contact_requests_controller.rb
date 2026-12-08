@@ -18,6 +18,8 @@ class ContactRequestsController < ApplicationController
 
   def create
     @contact_request = ContactRequest.new(contact_request_params)
+    return render(:new) unless @contact_request.valid? # show the form again with the errors
+
     result = @contact_request.save_to_registry
     return registry_unreachable unless result
 
