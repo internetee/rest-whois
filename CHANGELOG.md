@@ -1,3 +1,6 @@
+12.10.2026
+* New .ee WHOIS disclosure policy (Domain Regulation 2027), activated by DISCLOSURE_POLICY_ACTIVE_FROM https://github.com/internetee/registry/issues/2969
+
 03.12.2026
 * Rails 6.1 -> 8.1 and the zeitwerk autoloader on Ruby 3.4 https://github.com/internetee/rest-whois/pull/505
 
