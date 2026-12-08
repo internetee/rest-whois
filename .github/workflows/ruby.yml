@@ -3,6 +3,28 @@ on: [push, pull_request]
 
 
 jobs:
+  bundle_audit:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
+      - name: Bundle Audit Check
+        run: bundle exec bundle-audit check --update
+
+  brakeman:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
+      - name: Run Brakeman
+        run: bundle exec brakeman --quiet --exit-on-warn
+
   test:
     name: test (${{ matrix.os }})
     env:
