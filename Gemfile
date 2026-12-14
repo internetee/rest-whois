@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-gem 'aws-sdk-ses', '~> 1.116'
+gem 'aws-sdk-ses', '~> 1.117'
 gem 'bootsnap', '~> 1.26.0', require: false
 gem 'figaro', '~> 1.3.0'
 gem 'jbuilder'
